@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>K8s App</title>
+</head>
+<body>
+  <h1>Kubernetes App 🚀</h1>
+
+  <input id="name" placeholder="Enter name" />
+  <button onclick="addItem()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    const API = "http://backend-service:3000";
+
+    async function addItem() {
+      const name = document.getElementById("name").value;
+      await fetch(`${API}/add`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name })
+      });
+      loadItems();
+    }
+
+    async function loadItems() {
+      const res = await fetch(`${API}/items`);
+      const data = await res.json();
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      data.forEach(item => {
+        const li = document.createElement("li");
+        li.innerText = item.name;
+        list.appendChild(li);
+      });
+    }
+
+    loadItems();
+  </script>
+</body>
+</html>
